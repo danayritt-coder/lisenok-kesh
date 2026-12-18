@@ -1,0 +1,143 @@
+{
+  "test_data": true,
+  "notice": "Synthetic hackathon graph; not a real college plan",
+  "points": [
+    {
+      "id": "demo-entry",
+      "label": "ДЕМО: вход",
+      "floor": "1",
+      "kind": "entrance",
+      "classroom": null
+    },
+    {
+      "id": "demo-hall-1",
+      "label": "ДЕМО: холл первого этажа",
+      "floor": "1",
+      "kind": "corridor",
+      "classroom": null
+    },
+    {
+      "id": "demo-stairs-1",
+      "label": "ДЕМО: лестница, этаж 1",
+      "floor": "1",
+      "kind": "stairs",
+      "classroom": null
+    },
+    {
+      "id": "demo-stairs-2",
+      "label": "ДЕМО: лестница, этаж 2",
+      "floor": "2",
+      "kind": "stairs",
+      "classroom": null
+    },
+    {
+      "id": "demo-lift-1",
+      "label": "ДЕМО: лифт, этаж 1",
+      "floor": "1",
+      "kind": "elevator",
+      "classroom": null
+    },
+    {
+      "id": "demo-lift-2",
+      "label": "ДЕМО: лифт, этаж 2",
+      "floor": "2",
+      "kind": "elevator",
+      "classroom": null
+    },
+    {
+      "id": "demo-hall-2",
+      "label": "ДЕМО: коридор второго этажа",
+      "floor": "2",
+      "kind": "corridor",
+      "classroom": null
+    },
+    {
+      "id": "demo-room-205",
+      "label": "ДЕМО: кабинет 205",
+      "floor": "2",
+      "kind": "classroom",
+      "classroom": "ДЕМО-205"
+    },
+    {
+      "id": "demo-room-210",
+      "label": "ДЕМО: кабинет 210",
+      "floor": "2",
+      "kind": "classroom",
+      "classroom": "ДЕМО-210"
+    }
+  ],
+  "passages": [
+    {
+      "source": "demo-entry",
+      "target": "demo-hall-1",
+      "cost": 3,
+      "instruction": "Пройдите от входа прямо в холл.",
+      "reverse_instruction": "Пройдите через холл к выходу.",
+      "accessible": true
+    },
+    {
+      "source": "demo-hall-1",
+      "target": "demo-stairs-1",
+      "cost": 2,
+      "instruction": "Поверните направо к лестнице.",
+      "reverse_instruction": "От лестницы пройдите в холл.",
+      "accessible": true
+    },
+    {
+      "source": "demo-stairs-1",
+      "target": "demo-stairs-2",
+      "cost": 4,
+      "instruction": "Поднимитесь по лестнице на второй этаж.",
+      "reverse_instruction": "Спуститесь по лестнице на первый этаж.",
+      "accessible": false
+    },
+    {
+      "source": "demo-stairs-2",
+      "target": "demo-hall-2",
+      "cost": 2,
+      "instruction": "От лестницы поверните налево в коридор.",
+      "reverse_instruction": "В конце коридора поверните направо к лестнице.",
+      "accessible": true
+    },
+    {
+      "source": "demo-hall-1",
+      "target": "demo-lift-1",
+      "cost": 4,
+      "instruction": "Пройдите через холл к лифту.",
+      "reverse_instruction": "От лифта вернитесь в холл.",
+      "accessible": true
+    },
+    {
+      "source": "demo-lift-1",
+      "target": "demo-lift-2",
+      "cost": 7,
+      "instruction": "Поднимитесь на лифте на второй этаж.",
+      "reverse_instruction": "Спуститесь на лифте на первый этаж.",
+      "accessible": true
+    },
+    {
+      "source": "demo-lift-2",
+      "target": "demo-hall-2",
+      "cost": 3,
+      "instruction": "Выйдите из лифта и поверните направо в коридор.",
+      "reverse_instruction": "От коридора пройдите к лифту.",
+      "accessible": true
+    },
+    {
+      "source": "demo-hall-2",
+      "target": "demo-room-205",
+      "cost": 2,
+      "instruction": "Пройдите по коридору до кабинета 205. Дверь слева.",
+      "reverse_instruction": "От кабинета 205 вернитесь в коридор.",
+      "accessible": true
+    },
+    {
+      "source": "demo-hall-2",
+      "target": "demo-room-210",
+      "cost": 4,
+      "instruction": "Пройдите по коридору до кабинета 210. Дверь справа.",
+      "reverse_instruction": "От кабинета 210 вернитесь в коридор.",
+      "accessible": true
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+.git
+.env
+.venv
+__pycache__
+.pytest_cache
+data
+backups
+*.db
+*.db-*
+
+docs/video
+stair-qr
+.miniapp-vk
+*.zip

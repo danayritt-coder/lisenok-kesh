@@ -1,0 +1,19 @@
+{
+  "test_data": true,
+  "mode": "partial",
+  "lessons": [
+    {
+      "lesson_id": "TEST-lesson-001",
+      "group": "ТЕСТ-101",
+      "date": "2026-11-25",
+      "number": 2,
+      "start": "10:01",
+      "end": "11:30",
+      "subject": "ТЕСТ Информатика",
+      "teacher": "ТЕСТ Преподаватель А",
+      "room": "ТЕСТ-310",
+      "subgroup": "",
+      "format": "очно"
+    }
+  ]
+}

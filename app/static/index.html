@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#222139">
+  <title>Лисёнок КЭШ · Панель колледжа</title>
+  <link rel="stylesheet" href="/admin.css?v=fox-2">
+  <script src="/admin-forms.js" defer></script>
+  <script src="/admin.js" defer></script>
+  <script src="/navigation.js" defer></script>
+  <script src="/profile-admin.js" defer></script>
+</head>
+<body class="signed-out">
+<div class="shell">
+<header>
+  <svg class="mascot" viewBox="546 14 280 131" aria-hidden="true" focusable="false">
+    <defs>
+      <clipPath id="fox-outline">
+        <path d="M550 145 Q553 129 571 124 Q556 120 564 107 L557 106 568 103 560 101 572 99 563 96 576 95 Q578 83 588 74 Q586 54 600 26 Q607 11 615 24 L635 55 644 54 641 50 652 54 662 52 657 56 670 55 667 59 Q695 40 715 39 Q728 36 722 60 Q719 88 699 106 L707 118 Q721 92 745 82 L738 82 Q759 70 782 72 L775 73 Q820 81 822 130 Q787 121 778 145Z"/>
+      </clipPath>
+    </defs>
+    <image href="/art/autumn-header.webp" width="1122" height="145" clip-path="url(#fox-outline)"/>
+  </svg>
+  <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+    <path fill="#ff9243" d="M4 5q0-3 3-1l11 8q6-2 12 0l11-8q3-2 3 1l-1 16 3 6-7 9-15 9L9 36l-7-9 3-6Z"/>
+    <path fill="#873a23" d="m8 10 7 5-6 4Zm32 0-7 5 6 4Z"/>
+    <path fill="#fff5df" d="M2 27q14-3 22 10 8-13 22-10Q42 40 24 45 6 40 2 27Z"/>
+    <path fill="none" stroke="#291f2c" stroke-width="2.4" stroke-linecap="round" d="M12 25q3-4 6 0m12 0q3-4 6 0"/>
+    <path fill="#291f2c" d="M20 35q4-2 8 0 0 3-4 5-4-2-4-5Z"/>
+  </svg>
+  <div class="brand"><h1>Лисёнок КЭШ</h1><p>Панель колледжа</p></div>
+  <span class="badge" id="connectionBadge">Нет подключения</span>
+  <button type="button" id="logout" class="secondary" hidden><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4H5q-2 0-2 2v12q0 2 2 2h5m5-13 5 5-5 5m5-5H9"/></svg>Выйти</button>
+</header>
+<main>
+  <section id="connection" aria-label="Вход в панель">
+    <form id="connectForm">
+      <label for="token">Ключ администратора</label>
+      <div class="key-field"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M15 15a6 6 0 1 0-5.8-4.5L3 17v4h4v-3h3l3.2-3.3ZM17 7h.1"/></svg><input type="password" id="token" autocomplete="off" required aria-describedby="keyHint"></div>
+      <small id="keyHint">Скопируйте ключ из окна START-VK.cmd</small>
+      <button id="connect">Войти в панель<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
+    </form>
+  </section>
+  <p id="status" role="status" aria-live="polite"></p>
+  <div id="workspace" hidden>
+    <nav aria-label="Разделы панели">
+      <button data-tab="schedule" class="active" aria-current="page"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3v4m10-4v4M3 10h18M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2ZM7 14h2m4 0h3m-9 3h2"/></svg>Расписание</button>
+      <button data-tab="news"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h6l10-5v15l-10-5H4q-2 0-2-2v-1q0-2 2-2Zm6 0v5m-5 0 2 7h4l-2-7"/></svg>Объявления</button>
+      <button data-tab="eventsTab"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5v2m0 4v2m0 4v2M4 5h16q1 0 1 1v4a2 2 0 0 0 0 4v4q0 1-1 1H4q-1 0-1-1v-4a2 2 0 0 0 0-4V6q0-1 1-1Z"/></svg>Мероприятия</button>
+      <button data-tab="navigationAdmin"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 0-6 0 3 3 0 1 0 6 0Z"/></svg>Кабинеты и QR</button>
+      <button data-tab="catalog"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13 8a4 4 0 1 0-8 0 4 4 0 1 0 8 0Zm-11 12v-1a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v1m1-16a4 4 0 0 1 0 8m1 3a5 5 0 0 1 4 5"/></svg>Ученики и доступ</button>
+    </nav>
+<article id="schedule" class="tab">
+<section>
+  <h2>Добавить расписание</h2>
+  <p>Один файл Excel или JSON для всех групп.</p>
+  <form id="importForm">
+    <div class="form-grid">
+      <label>Файл расписания
+        <input id="file" type="file" accept=".xlsx,.json" required>
+      </label>
+      <div class="week-field">
+        <label for="weekStart">Неделя занятий</label>
+        <input id="weekStart" type="date" required aria-describedby="weekRange">
+        <div class="date-shortcuts" role="group" aria-label="Быстрый выбор недели">
+          <button type="button" class="secondary" data-week="0" aria-pressed="false">Эта неделя</button>
+          <button type="button" class="secondary" data-week="7" aria-pressed="false">Следующая</button>
+        </div>
+        <small id="weekRange" role="status">Или выберите любой день в календаре.</small>
+      </div>
+      <details>
+        <summary>Время занятий <span id="timeSummary">2 × 45 мин</span></summary>
+        <p class="hint" id="timeRuleHint">Одна пара — два занятия по 45 минут. Перемены берём из файла.</p>
+        <label>Как определять окончание<select id="importTimeMode"><option value="duration">По длительности занятия</option><option value="bells">По расписанию звонков</option></select></label>
+        <label id="durationImportControls">Минут на один номер в файле<input id="lessonMinutes" type="number" value="45" min="1" max="180" required></label>
+        <label id="bellsImportControls" hidden>Начало и окончание, каждый интервал с новой строки<textarea id="bellTimes" rows="5" placeholder="08:20–09:05&#10;09:05–09:50" required disabled></textarea></label>
+        <label class="check"><input id="importHalves" type="checkbox" checked> Два соседних номера — две части одной пары</label>
+      </details>
+    </div>
+    <button id="upload"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13v5q0 2 2 2h12q2 0 2-2v-5M12 15V3m-5 5 5-5 5 5"/></svg>Проверить файл</button>
+  </form>
+  <div id="preview" class="result" aria-live="polite" hidden></div>
+  <div id="publishControls" hidden>
+    <p id="publishScope"></p>
+    <label id="reviewConsent" class="check" hidden><input id="approve" type="checkbox"> Я проверил добавления и отмены в списке выше</label>
+    <button id="publish" disabled>Добавить расписание в бот</button>
+    <p>Бот отправит изменения только тем, кто подтвердил свою группу и включил уведомления.</p>
+  </div>
+  <p id="importNotice" role="status" hidden></p>
+</section>
+<section>
+  <h2>Расписание группы</h2>
+  <form id="filterForm" class="row">
+    <label>Группа<select id="filterGroup"><option value="">Все группы</option></select></label>
+    <label>Дата<input id="filterDate" type="date"></label>
+    <div class="date-shortcuts" role="group" aria-label="Быстрый выбор дня">
+      <button type="button" class="secondary" data-day="0" aria-pressed="false">Сегодня</button>
+      <button type="button" class="secondary" data-day="1" aria-pressed="false">Завтра</button>
+      <button type="button" class="secondary" data-day="" aria-pressed="true">Все даты</button>
+    </div>
+    <button id="filter" class="secondary">Показать</button>
+  </form>
+  <p id="scheduleCount" role="status" tabindex="-1"></p>
+  <div class="scroll" id="lessons"></div>
+</section>
+<details class="panel"><summary>Предыдущие загрузки и восстановление расписания</summary><p>Если загрузили неверный файл, можно восстановить предыдущую версию. Участники получат уведомления об изменениях.</p><div id="versions"></div></details></article>
+<article id="news" class="tab" hidden><section><h2 id="newsHeading">Новое объявление</h2><form id="newsForm"><label>Заголовок<input id="newsTitle" required maxlength="200" placeholder="Изменение времени занятий"></label><label>Текст объявления<textarea id="newsBody" rows="5" required maxlength="20000" placeholder="Что нужно знать ученикам? Что им сделать?"></textarea></label><label>Кому отправить<select id="audienceKind" required><option value="">Выберите получателей</option><option value="all">Всем пользователям бота</option><option value="groups">Выбранным группам</option><option value="roles">По роли: студенты, родители, преподаватели</option><option value="users">Отдельным пользователям VK</option></select></label>
+<button id="previousAudienceGroup" class="secondary" type="button" hidden></button>
+<div id="audienceGroups" hidden><label>Найти группу<input id="groupSearch" type="search" placeholder="Название группы"></label><div id="groupChoices" class="choices"></div><p>Отметьте группы. Сообщение получат их подтверждённые участники.</p></div><fieldset id="audienceRoles" hidden><legend>Получатели</legend><label class="check"><input type="checkbox" name="audienceRole" value="student">Студенты</label><label class="check"><input type="checkbox" name="audienceRole" value="parent">Родители</label><label class="check"><input type="checkbox" name="audienceRole" value="teacher">Преподаватели</label></fieldset><label id="audienceUsers" hidden>Числовые VK ID, через запятую<input id="audienceIds" placeholder="123456, 789012"></label><div class="form-grid"><label>Когда опубликовать<select id="newsTiming"><option value="now">Сейчас</option><option value="later">В указанное время</option></select></label><label id="newsAtLabel" hidden>Дата и время<input id="newsAt" type="datetime-local"></label></div><p class="hint browserTime">Время указывается по часам браузера.</p><details><summary>Как объявление увидят в боте</summary><pre id="newsPreview">Заполните заголовок и текст.</pre></details><button id="saveNews">Отправить объявление</button><p>Объявление появится в боте в выбранное время. Для рассылки оставьте программу открытой. Её получат только пользователи с включёнными уведомлениями.</p></form><p id="newsResult" class="result" role="status" hidden></p></section><section><h2>Сохранённые объявления</h2><div id="announcements" class="cards"></div></section></article>
+<article id="eventsTab" class="tab" hidden><section><h2 id="eventHeading">Новое мероприятие</h2><form id="eventForm"><label>Название<input id="eventTitle" required maxlength="200" placeholder="День открытых дверей"></label><div class="form-grid"><label>Когда начинается<input id="eventAt" type="datetime-local" required></label><label>Где проходит<input id="eventPlace" maxlength="200" placeholder="Кабинет, зал или адрес"></label></div><p class="browserTime">Время указывается по часам браузера.</p><label>Описание<textarea id="eventBody" rows="5" required maxlength="19000" placeholder="Программа, для кого мероприятие, что взять с собой"></textarea></label><details><summary>Как мероприятие увидят в боте</summary><pre id="eventPreview">Заполните название, дату и описание.</pre></details><button id="saveEvent">Добавить в мероприятия бота</button><p>Появится в разделе «Мероприятия». Автоматическая рассылка приглашения не выполняется. Для неё создайте отдельное объявление.</p></form><p id="eventResult" class="result" role="status" hidden></p></section><section><h2>Добавленные мероприятия</h2><div id="events" class="cards"></div></section></article>
+<article id="catalog" class="tab" hidden><section><h2>Ученики и доступ</h2><p>Личные коды для входа и данные ученика. Группы создаются автоматически при загрузке расписания.</p><div id="users" class="scroll"></div></section></article><article id="navigationAdmin" class="tab" hidden></article>
+<details class="panel" id="servicePanel"><summary>Состояние бота и история действий</summary><p>Здесь можно проверить отправку сообщений, загрузку файлов и действия администраторов.</p><button id="refresh" class="secondary">Обновить состояние</button><div id="stats" class="metrics"></div><h3>Доставка сообщений</h3><p>Бот отправляет сообщения по очереди. «Ожидает отправки» — ещё не отправлено, «Отправлено» — VK принял сообщение, «Ошибка отправки» — нужна проверка. Само попадание в очередь не означает доставку.</p><div id="notifications" class="scroll"></div><h3>Загрузки файлов</h3><div id="imports" class="scroll"></div><h3>История действий администратора</h3><p>Помогает найти причину случайного изменения. Это записи о действиях, а не сообщения ученикам.</p><div id="audit" class="scroll"></div></details>
+  </div>
+</main>
+</div>
+</body>
+</html>

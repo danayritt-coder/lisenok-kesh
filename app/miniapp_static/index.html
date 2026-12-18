@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#1e2033">
+  <title>Маршрут по QR · Лисёнок КЭШ</title>
+  <link rel="stylesheet" href="scanner.css">
+  <link rel="stylesheet" href="map.css">
+  <script src="config.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/@vkontakte/vk-bridge@3.0.2/dist/browser.min.js" defer></script>
+  <script src="scanner-core.js" defer></script>
+  <script src="map-data.js" defer></script>
+  <script src="map-route.js" defer></script>
+  <script src="map-geo.js" defer></script>
+  <script src="map-fox.js" defer></script>
+  <script src="map-view.js" defer></script>
+  <script src="map.js" defer></script>
+  <script src="scanner.js" defer></script>
+</head>
+<body>
+<main>
+  <header>
+    <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+    <path fill="#ff9243" d="M4 5q0-3 3-1l11 8q6-2 12 0l11-8q3-2 3 1l-1 16 3 6-7 9-15 9L9 36l-7-9 3-6Z"/>
+    <path fill="#873a23" d="m8 10 7 5-6 4Zm32 0-7 5 6 4Z"/>
+    <path fill="#fff5df" d="M2 27q14-3 22 10 8-13 22-10Q42 40 24 45 6 40 2 27Z"/>
+    <path fill="none" stroke="#291f2c" stroke-width="2.4" stroke-linecap="round" d="M12 25q3-4 6 0m12 0q3-4 6 0"/>
+    <path fill="#291f2c" d="M20 35q4-2 8 0 0 3-4 5-4-2-4-5Z"/>
+  </svg>
+    <div><strong>Лисёнок КЭШ</strong><span>Навигация по колледжу</span></div>
+  </header>
+
+  <div class="scan-panel glass">
+    <svg class="perched" viewBox="366 257 361 162" aria-hidden="true" focusable="false">
+      <defs><clipPath id="fox-outline">
+        <path d="M369 407 Q372 392 387 387 Q380 382 384 366 L377 370 388 359 378 359 394 354 Q416 342 408 343 Q412 305 439 267 Q447 254 454 269 L473 306 479 302 478 307 488 305 486 309 504 319 Q528 301 559 295 Q573 291 570 313 Q568 363 541 380 L553 402 Q553 373 585 350 L578 351 Q608 329 641 330 L632 327 Q708 333 722 405 Q698 386 661 407 L503 406 Q491 423 468 415 L445 407 425 407 Q410 419 390 409Z"/>
+      </clipPath></defs>
+      <image href="autumn-scene.webp" width="862" height="1825" clip-path="url(#fox-outline)"/>
+    </svg>
+    <div id="finder" class="finder" aria-hidden="true">
+      <svg viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+        <path class="brackets" d="M7 25V13q0-6 6-6h12m46 0h12q6 0 6 6v12m0 46v12q0 6-6 6H71m-46 0H13q-6 0-6-6V71"/>
+        <rect x="22" y="22" width="20" height="20" rx="3"/>
+        <rect x="54" y="22" width="20" height="20" rx="3"/>
+        <rect x="22" y="54" width="20" height="20" rx="3"/>
+        <path d="M32 32h.2M64 32h.2M32 64h.2" stroke-width="6"/>
+        <path class="pin" d="M75 62c0 6-11 15-11 15S53 68 53 62a11 11 0 1 1 22 0Z"/>
+        <circle cx="64" cy="62" r="3" stroke="none" fill="currentColor"/>
+      </svg>
+    </div>
+    <div class="sent-icon" aria-hidden="true">
+      <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M40 20c0 11-16 23-16 23S8 31 8 20a16 16 0 1 1 32 0Z"/>
+        <path d="m17 20 5 5 9-10"/>
+      </svg>
+    </div>
+    <h1 id="heading">3D-навигация</h1>
+    <p id="scanHint">Наведите камеру на QR у лестницы. Откроется 3D-карта вашего этажа.</p>
+    <section class="scanner" aria-labelledby="heading">
+      <div id="scanStatus" role="status" aria-live="polite">Подключаем сканер VK…</div>
+      <button id="retry" hidden>Повторить передачу</button>
+      <button id="scan" disabled>Сканировать QR</button>
+    </section>
+  </div>
+
+  <section id="mapPanel" aria-labelledby="mapOrigin" hidden>
+    <div class="map-head">
+      <h1 id="mapOrigin" tabindex="-1"></h1>
+      <label class="picker">
+        <span>Куда</span>
+        <select id="destination" aria-label="Куда идти"></select>
+      </label>
+    </div>
+    <div class="viewport">
+      <canvas id="model" tabindex="0" role="img" aria-describedby="gesture">Выберите место, чтобы прочитать путь под картой.</canvas>
+      <div class="levels" role="group" aria-label="Этаж на карте">
+        <button data-floor="1" aria-label="Показать 1 этаж">1</button>
+        <button data-floor="2" aria-label="Показать 2 этаж">2</button>
+        <button data-floor="3" aria-label="Показать 3 этаж">3</button>
+      </div>
+      <div class="camera-tools">
+        <button id="enlarge" aria-label="Приблизить карту">+</button>
+        <button id="shrink" aria-label="Отдалить карту">−</button>
+        <button id="homeView" aria-label="Вернуться к своей точке">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2" fill="currentColor"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4"/>
+          </svg>
+        </button>
+      </div>
+      <div id="gesture">Вращайте карту пальцем или выберите номер</div>
+    </div>
+    <div class="directions glass">
+      <div id="offRoute" role="alert" hidden>Вы отклонились от маршрута. Вернитесь к синей линии или отсканируйте ближайший QR.</div>
+      <div class="instruction" aria-live="polite">
+        <span id="turn" aria-hidden="true"></span>
+        <div><h2 id="direction"></h2><p id="detail"></p></div>
+      </div>
+      <details id="wholePath" hidden>
+        <summary>Весь маршрут</summary>
+        <ol id="stepList"></ol>
+      </details>
+      <p class="notice">Учебная схема. Номера кабинетов и место столовой условные. Проходы не проверены. Не для эвакуации.</p>
+    </div>
+    <div class="geo">
+      <button id="locate">Включить геолокацию</button>
+      <p id="geoMessage" role="status"></p>
+      <button id="forget" hidden>Удалить привязку</button>
+    </div>
+    <div id="mapActions"></div>
+  </section>
+  <section id="setup" class="next glass" hidden>
+    <h2>Подключение сообщества</h2>
+    <p>Администратор может добавить сканер в сообщество бота.</p>
+    <button id="connect" class="secondary">Выбрать сообщество</button>
+    <p id="setupStatus" role="status" aria-live="polite">Выберите «Лисёнок КЭШ». Если установка недоступна, проверьте разрешение на установку в сообщества в настройках приложения.</p>
+  </section>
+  <section id="chatSection" class="next glass">
+    <h2>Куда идти?</h2>
+    <p>Выберите на карте кабинет, столовую или зал. Для маршрута к паре или преподавателю выберите их в чате и откройте сканер из маршрута.</p>
+    <a id="back" class="bot-link" hidden>Открыть чат с ботом</a>
+  </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,2 @@
+# Preserve Windows batch line endings in checkouts and release archives.
+*.cmd -text whitespace=cr-at-eol

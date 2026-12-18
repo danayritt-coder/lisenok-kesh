@@ -1,0 +1,189 @@
+{
+  "schema": "lisenok.stair-doorways.v1",
+  "notice": "УЧЕБНАЯ НАВИГАЦИЯ: основа — фотографии планов. Номера кабинетов условные; переходы и размещение дверей не проверены на месте. Не использовать для эвакуации.",
+  "group_id": 243674644,
+  "app_id": 54924708,
+  "one_qr_per_door": true,
+  "doorways": [
+    {
+      "code": "photo-v1-entry",
+      "floor": 1,
+      "stair": null,
+      "side": "inside",
+      "filename": "1-entrance.png",
+      "title": "Главный вход",
+      "label": "1 этаж · Главный вход · Внутри здания, у входной двери",
+      "placement": "Внутри здания, у входной двери",
+      "start_pose": "Встаньте спиной к главному входу, лицом в здание.",
+      "layout": {
+        "x": 0.413,
+        "y": 0.671,
+        "floor": "1"
+      },
+      "test_data": true,
+      "url": "https://vk.com/app54924708_-243674644#point=photo-v1-entry"
+    },
+    {
+      "code": "photo-v1-canteen",
+      "floor": 1,
+      "stair": null,
+      "side": "corridor",
+      "filename": "1-canteen.png",
+      "title": "Столовая",
+      "label": "1 этаж · Столовая · У входа в столовую со стороны коридора",
+      "placement": "У входа в столовую со стороны коридора",
+      "start_pose": "Встаньте спиной ко входу в столовую, лицом к лестнице В.",
+      "layout": {
+        "x": 0.515,
+        "y": 0.399,
+        "floor": "1"
+      },
+      "test_data": true,
+      "url": "https://vk.com/app54924708_-243674644#point=photo-v1-canteen"
+    },
+    {
+      "code": "photo-v1-f1-hall-stairs",
+      "floor": 1,
+      "stair": "В",
+      "side": "corridor",
+      "filename": "1-V.png",
+      "title": "Лестница В",
+      "label": "1 этаж · Лестница В · Блок залов · у двери со стороны коридора",
+      "placement": "Блок залов · у двери со стороны коридора",
+      "start_pose": "Встаньте спиной к двери лестницы В, лицом в коридор.",
+      "layout": {
+        "x": 0.405,
+        "y": 0.376,
+        "floor": "1"
+      },
+      "test_data": true,
+      "url": "https://vk.com/app54924708_-243674644#point=photo-v1-f1-hall-stairs"
+    },
+    {
+      "code": "photo-v1-f2-hall-stairs",
+      "floor": 2,
+      "stair": "В",
+      "side": "corridor",
+      "filename": "2-V.png",
+      "title": "Лестница В",
+      "label": "2 этаж · Лестница В · Блок залов · у двери со стороны коридора",
+      "placement": "Блок залов · у двери со стороны коридора",
+      "start_pose": "Встаньте спиной к двери лестницы В, лицом в коридор.",
+      "layout": {
+        "x": 0.489,
+        "y": 0.326,
+        "floor": "2"
+      },
+      "test_data": true,
+      "url": "https://vk.com/app54924708_-243674644#point=photo-v1-f2-hall-stairs"
+    },
+    {
+      "code": "photo-v1-f1-stairs-a",
+      "floor": 1,
+      "stair": "А",
+      "side": "corridor",
+      "filename": "1-A.png",
+      "title": "Лестница А",
+      "label": "1 этаж · Лестница А · Учебный блок · у двери со стороны коридора",
+      "placement": "Учебный блок · у двери со стороны коридора",
+      "start_pose": "Встаньте спиной к двери лестницы А, лицом в коридор.",
+      "layout": {
+        "x": 0.282,
+        "y": 0.6,
+        "floor": "1"
+      },
+      "test_data": true,
+      "url": "https://vk.com/app54924708_-243674644#point=photo-v1-f1-stairs-a"
+    },
+    {
+      "code": "photo-v1-f1-stairs-b",
+      "floor": 1,
+      "stair": "Б",
+      "side": "corridor",
+      "filename": "1-B.png",
+      "title": "Лестница Б",
+      "label": "1 этаж · Лестница Б · Учебный блок · у двери со стороны коридора",
+      "placement": "Учебный блок · у двери со стороны коридора",
+      "start_pose": "Встаньте спиной к двери лестницы Б, лицом в коридор.",
+      "layout": {
+        "x": 0.548,
+        "y": 0.6,
+        "floor": "1"
+      },
+      "test_data": true,
+      "url": "https://vk.com/app54924708_-243674644#point=photo-v1-f1-stairs-b"
+    },
+    {
+      "code": "photo-v1-f2-stairs-a",
+      "floor": 2,
+      "stair": "А",
+      "side": "corridor",
+      "filename": "2-A.png",
+      "title": "Лестница А",
+      "label": "2 этаж · Лестница А · Учебный блок · у двери со стороны коридора",
+      "placement": "Учебный блок · у двери со стороны коридора",
+      "start_pose": "Встаньте спиной к двери лестницы А, лицом в коридор.",
+      "layout": {
+        "x": 0.356,
+        "y": 0.541,
+        "floor": "2"
+      },
+      "test_data": true,
+      "url": "https://vk.com/app54924708_-243674644#point=photo-v1-f2-stairs-a"
+    },
+    {
+      "code": "photo-v1-f2-stairs-b",
+      "floor": 2,
+      "stair": "Б",
+      "side": "corridor",
+      "filename": "2-B.png",
+      "title": "Лестница Б",
+      "label": "2 этаж · Лестница Б · Учебный блок · у двери со стороны коридора",
+      "placement": "Учебный блок · у двери со стороны коридора",
+      "start_pose": "Встаньте спиной к двери лестницы Б, лицом в коридор.",
+      "layout": {
+        "x": 0.623,
+        "y": 0.541,
+        "floor": "2"
+      },
+      "test_data": true,
+      "url": "https://vk.com/app54924708_-243674644#point=photo-v1-f2-stairs-b"
+    },
+    {
+      "code": "photo-v1-f3-stairs-a",
+      "floor": 3,
+      "stair": "А",
+      "side": "corridor",
+      "filename": "3-A.png",
+      "title": "Лестница А",
+      "label": "3 этаж · Лестница А · Учебный блок · у двери со стороны коридора",
+      "placement": "Учебный блок · у двери со стороны коридора",
+      "start_pose": "Встаньте спиной к двери лестницы А, лицом в коридор.",
+      "layout": {
+        "x": 0.286,
+        "y": 0.7,
+        "floor": "3"
+      },
+      "test_data": true,
+      "url": "https://vk.com/app54924708_-243674644#point=photo-v1-f3-stairs-a"
+    },
+    {
+      "code": "photo-v1-f3-stairs-b",
+      "floor": 3,
+      "stair": "Б",
+      "side": "corridor",
+      "filename": "3-B.png",
+      "title": "Лестница Б",
+      "label": "3 этаж · Лестница Б · Учебный блок · у двери со стороны коридора",
+      "placement": "Учебный блок · у двери со стороны коридора",
+      "start_pose": "Встаньте спиной к двери лестницы Б, лицом в коридор.",
+      "layout": {
+        "x": 0.519,
+        "y": 0.7,
+        "floor": "3"
+      },
+      "test_data": true,
+      "url": "https://vk.com/app54924708_-243674644#point=photo-v1-f3-stairs-b"
+    }
+  ]
+}
