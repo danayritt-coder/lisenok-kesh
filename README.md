@@ -1,8 +1,8 @@
 # Лисёнок КЭШ
 
-**[Видео · 1 мин 50 с](https://github.com/danayritt-coder/lisenok-kesh/raw/refs/heads/main/docs/video/kesh.mp4)**  ·  **[Написать боту](https://vk.me/club243674644)**  ·  **[Открыть 3D-карту в VK](https://vk.com/app54924708_-243674644#point=photo-v1-entry)**
+**[Смотреть видео · 1 мин 50 с](https://danayritt-coder.github.io/lisenok-kesh/)**  ·  **[Написать боту](https://vk.me/club243674644)**  ·  **[Открыть 3D-карту в VK](https://vk.com/app54924708_-243674644#point=photo-v1-entry)**
 
-[![Лисёнок КЭШ. Расписание и навигация по колледжу. Открыть ролик](docs/video/cover.jpg)](https://github.com/danayritt-coder/lisenok-kesh/raw/refs/heads/main/docs/video/kesh.mp4)
+[![Лисёнок КЭШ. Расписание и навигация по колледжу. Открыть ролик](docs/video/cover.jpg)](https://danayritt-coder.github.io/lisenok-kesh/)
 
 До информатики пять минут. Где кабинет 205? В чате ВКонтакте студент выбирает пару, сканирует QR у входа и видит на карте, где повернуть и по какой лестнице подняться.
 
